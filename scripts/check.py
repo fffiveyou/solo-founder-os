@@ -15,6 +15,14 @@ PHASES = (
     "validate-idea", "cut-mvp", "monetization-check",
     "codex-task-writer", "launch-check", "review",
 )
+STAGE_DECISIONS = {
+    1: ("EXPLORE", "HOLD", "KILL"),
+    2: ("PLAN", "NARROW", "HOLD", "KILL"),
+    3: ("GO", "HOLD", "NARROW", "KILL"),
+    4: ("PLAN", "HOLD", "KILL"),
+    5: ("PLAN", "HOLD", "KILL"),
+    6: ("REVIEW", "GO", "HOLD", "NARROW", "KILL"),
+}
 FIELDS = ("输入", "输出", "判定条件", "Human Gate", "Prompt")
 IGNORED_DIRS = {".git", "__pycache__", ".pytest_cache"}
 LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*(<[^>]*>|(?:\\.|[^\s()]|\([^()]*\))*)(?:\s+[\"'][^\n]*?[\"'])?\s*\)")
@@ -189,7 +197,7 @@ def validate_record(record: object) -> list[str]:
         if stage.get("status") == "PLANNED":
             require(mode == "real", f"{label}: PLANNED is reserved for real records")
             require(stage_id in (4, 5), f"{label}: PLANNED is only valid for stages 4 and 5")
-        require(stage.get("decision") in ("EXPLORE", "PLAN", "REVIEW", "GO", "HOLD", "NARROW", "KILL"), f"{label}: invalid decision")
+        require(stage.get("decision") in STAGE_DECISIONS[stage_id], f"{label}: invalid decision for this stage")
         for field in ("inputs", "outputs", "claims"):
             require(string_list(stage.get(field)), f"{label}: {field} must be a nonempty string list")
         refs = stage.get("claims") if string_list(stage.get("claims")) else []
@@ -209,6 +217,9 @@ def validate_record(record: object) -> list[str]:
             require(gate.get("status") == "NOT_REQUIRED", f"{label}: gate must be NOT_REQUIRED")
         else:
             require(gate.get("status") in ("PENDING", "PASS"), f"{label}: gate must be PENDING or PASS")
+        if stage_id in (3, 6) and stage.get("decision") == "GO":
+            require(mode == "real" and stage.get("status") == "DONE" and gate.get("status") == "PASS",
+                    f"{label}: GO requires real mode, DONE status and human gate PASS")
         if gate.get("status") == "PASS":
             require(mode == "real", f"{label}: simulation cannot pass a human gate")
             require(nonempty(gate.get("reviewer")) and iso_date(gate.get("reviewed_on")), f"{label}: PASS requires reviewer and ISO review date")

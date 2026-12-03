@@ -61,6 +61,37 @@ class RecordTests(unittest.TestCase):
         record["stages"][2]["gate"]["reviewer"] = "pretend human"
         self.invalid(record, "impersonate")
 
+    def test_early_and_execution_stages_cannot_issue_go(self):
+        for number in (1, 2, 4, 5):
+            with self.subTest(stage=number):
+                record = case()
+                record["stages"][number - 1]["decision"] = "GO"
+                self.invalid(record, f"stage {number}: invalid decision for this stage")
+
+    def test_stage_three_go_cannot_bypass_pending_gate(self):
+        simulated = case()
+        simulated["stages"][2].update(decision="GO", status="BLOCKED")
+        self.invalid(simulated, "stage 3: GO requires real mode, DONE status and human gate PASS")
+        for status, gate_status in (("BLOCKED", "PASS"), ("DONE", "PENDING")):
+            with self.subTest(status=status, gate=gate_status):
+                record = case(True)
+                record["stages"] = record["stages"][:3]
+                record.update(decision="HOLD", development_allowed=False)
+                record["stages"][2]["status"] = status
+                record["stages"][2]["gate"]["status"] = gate_status
+                self.invalid(record, "stage 3: GO requires real mode, DONE status and human gate PASS")
+
+    def test_review_go_requires_real_completed_human_review(self):
+        simulated = case()
+        simulated["stages"][5]["decision"] = "GO"
+        self.invalid(simulated, "stage 6: GO requires real mode, DONE status and human gate PASS")
+        record = case(True)
+        record["stages"][5]["decision"] = "GO"
+        self.assertEqual([], check.validate_record(record))
+        record["stages"][5].update(status="BLOCKED")
+        record["stages"][5]["gate"]["status"] = "PENDING"
+        self.invalid(record, "stage 6: GO requires real mode, DONE status and human gate PASS")
+
     def test_assumptions_cannot_pass_gate(self):
         record = case(True)
         record["claims"][0]["kind"] = "assumption"

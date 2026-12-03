@@ -56,6 +56,8 @@ V1.0 的载体是 Markdown 模板、结构化 Prompt 和 Python 标准库校验�
 - `stages` 按 `id` 1–6 顺序记录已走过或演练的阶段；每项有 `status`（`DONE`/`PLANNED`/`SIMULATED`/`BLOCKED`）、`decision`（`EXPLORE`/`PLAN`/`REVIEW`/`GO`/`HOLD`/`NARROW`/`KILL`）、非空字符串列表 `inputs`、`outputs`、`claims`（引用证据 ID）及 `gate`。`PLANNED` 用于真实项目阶段 4/5 已满足前置条件、尚未执行的计划，不代表交付或发布完成。
 - `gate` 有 `status`（`NOT_REQUIRED`/`PENDING`/`PASS`）、`reviewer`、`reviewed_on`、`evidence`（证据 ID 列表）、`scope`。阶段 1–2 用 NOT_REQUIRED；阶段 3、5、6 的闸门必须 PENDING 或 PASS；阶段 4 继承 G1，不能自创批准。
 
+阶段决定不能混用：阶段 1 用 EXPLORE/HOLD/KILL；阶段 2 用 PLAN/NARROW/HOLD/KILL；阶段 3 用 GO/HOLD/NARROW/KILL；阶段 4–5 用 PLAN/HOLD/KILL；阶段 6 用 REVIEW/GO/HOLD/NARROW/KILL。REVIEW 仅表示复盘记录，不是放行结论。阶段 3 或 6 的 GO 必须同时满足真实模式、DONE 和对应人工闸门 PASS；整体 HOLD 不能掩盖局部阶段的违规 GO。
+
 ### 必须保持的不变量
 
 1. 模拟记录的 `development_allowed` 必须为 false，整体 `decision` 不能为 GO；不能有 DONE、PLANNED、PASS 或填入的人工审核人/日期。阶段 3–6 都保持 PENDING；后续模拟只能展示预期动作。
