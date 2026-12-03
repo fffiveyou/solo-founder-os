@@ -1,5 +1,11 @@
 # Solo Founder OS
 
+> **已冻结封存 · 2026-12-03**
+>
+> 本项目已停止开发、维护和发布，保留代码及历史记录。V1.0 未正式发布，真人冷启动和真实 Go 验收未完成，后续不再追踪。
+>
+> 未合并候选版保存在 [封存提交 83203aa](https://github.com/fffiveyou/solo-founder-os/tree/83203aa9ba373e5757bf725a7789369631d978ea) 与 [PR #1](https://github.com/fffiveyou/solo-founder-os/pull/1)。恢复工作须由项目所有者明确决定。
+
 一个给 AI 独立开发者使用的工作流仓库。
 
 A workflow repository for AI-powered solo founders and indie hackers.
