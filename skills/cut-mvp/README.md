@@ -1,60 +1,9 @@
 # cut-mvp
 
-强制缩小 MVP 范围。
+第二阶段：用裁剪对照，把方案缩小到一类用户的一项核心任务。
 
-Force-reduce project scope to the smallest shippable MVP.
+复制[阶段 Prompt](prompt.md)，附阶段 1 记录和功能清单，结果保存到[项目模板](../../templates/project.md)。
 
----
+逐项说明保留、删除或延后的理由。允许透明的人工试验，不假装已实现自动化，不预设固定开发工时。
 
-## 这个 skill 解决什么问题？
-
-很多独立开发项目死于：
-
-- 功能越来越多
-- 一直重构
-- 很久不发布
-- 想一次做完整产品
-
-这个 skill 的目标：
-
-不是让产品更完整。
-
-而是：
-
-让产品更快上线。
-
----
-
-## 核心原则
-
-- 能删就删
-- 能手工就手工
-- 能假装自动化就不要真自动化
-- 先验证用户需求
-- 先拿到第一个用户
-
----
-
-## 输入内容
-
-```text
-Project:
-Current feature list:
-Target users:
-Core value:
-Available development time:
-```
-
----
-
-## 输出结果
-
-```text
-Must Remove:
-Do Not Build Yet:
-Core MVP:
-24-Hour Version:
-Fake Backend Ideas:
-Manual Workflow Options:
-Launch Requirement:
-```
+NARROW 证明范围缩小，不代表需求或付费意愿已验证。正式开发需要下一阶段的真实证据与人工闸门。完整要求见[工作流契约](../../WORKFLOW.md)。

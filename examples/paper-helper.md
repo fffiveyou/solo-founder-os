@@ -1,56 +1,123 @@
-# Paper Submission Helper Example
+# Narrow：把投稿平台缩成材料核对表
 
-## Input
+**模拟**裁剪案例；没有真实用户访谈、期刊评估、付费数据或开发结果。该例不建议自动代投，不推测录用概率或审稿周期。
 
-Project:
-论文速投助手
+## 裁剪前后
 
-Target users:
-研究生、科研新人、第一次投稿用户。
+| 原功能 | 决定 | 原因 | 保留的最小替代 |
+| --- | --- | --- | --- |
+| 全量期刊数据库 | 延后 | 资料时效与维护范围尚不清楚 | 用户提供目标期刊的公开指南 |
+| 个性化期刊推荐 | 延后 | 缺少经验证的目标与选择依据 | 只处理用户已选定的目标 |
+| 录用率、审稿周期预测 | 删除 | 没有支持这些预测的数据 | 不输出预测 |
+| 自动代投与支付 | 删除 | 不属于核对材料的核心任务 | 用户自行决策和投稿 |
+| 材料核对 | 保留 | 是可单独描述和验收的一项任务 | 根据给定指南生成有来源的核对表 |
 
-Core problem:
-用户不知道哪些期刊靠谱、容易投稿、审稿周期如何。
+最小闭环：**用户提供指南与材料清单 → 整理核对表及遗漏项 → 用户确认**。这仍是方案，尚未开发或验证。若用户需要的其实是选刊，应回到需求验证，而不是偷偷把推荐系统加回来。
 
-Current alternatives:
-LetPub、导师推荐、小红书经验帖。
+## 证据边界
 
-Why users may pay:
-节省时间、降低踩坑风险、提高投稿效率。
+- **事实**：无外部需求或效果数据。
+- **假设**：投稿新人可能需要这种核对支持；裁剪后可能更容易维护。
+- **模拟**：构造约束：一人、最多 6 小时纸面整理、零新增支出；目标是首次投稿且已选定期刊的研究生，材料只限其提供的一份公开指南和文件目录。没有测量这项工作实际需时。
 
-Fastest MVP:
-微信小程序 + 静态期刊数据库。
+## 当前决定
 
-Distribution ideas:
-小红书、研究生群、B站科研区。
+**NARROW**，停在阶段 2；阶段 3 仍需真实需求和试用承诺。没有声称“痛点已证实”或“容易变现”。按[工作流契约](../WORKFLOW.md)保留待验证项。
 
----
+## 机器记录
 
-## Expected Insights
-
-The workflow should identify:
-
-- strong real user pain
-- beginner-focused positioning
-- content-driven distribution
-- high long-term data maintenance cost
-- risk of becoming a database project
-- better positioning as a “decision assistant”
-  instead of a “journal database”
-
----
-
-## Human Notes
-
-This is considered a realistic solo founder project.
-
-Main reasons:
-- clear niche
-- low MVP complexity
-- strong searchable pain points
-- suitable for content marketing
-- suitable for AI-assisted development
-
-Main risks:
-- data maintenance
-- low willingness to pay
-- overbuilding database features
+```json
+{
+  "schema_version": 1,
+  "id": "paper-helper-narrow",
+  "mode": "simulation",
+  "route": "narrow",
+  "decision": "NARROW",
+  "development_allowed": false,
+  "claims": [
+    {
+      "id": "S1",
+      "kind": "simulation",
+      "category": "constraint",
+      "statement": "演练输入：一人、最多6小时、零新增支出；为首次投稿且已选定期刊的研究生整理一份给定指南对应的材料核对表。",
+      "source": "本案例构造的输入",
+      "observed_on": "",
+      "limitations": "没有实测工时或成本。"
+    },
+    {
+      "id": "A1",
+      "kind": "assumption",
+      "category": "demand",
+      "statement": "投稿新人可能需要整理投稿材料，但尚无访谈或使用证据。",
+      "source": "待验证问题假设",
+      "observed_on": "",
+      "limitations": "不能声称痛点真实或愿意付费。"
+    },
+    {
+      "id": "A2",
+      "kind": "assumption",
+      "category": "other",
+      "statement": "由用户提供目标期刊公开指南，输出材料核对表可能比维护全量数据库更易界定范围。",
+      "source": "纸面方案比较",
+      "observed_on": "",
+      "limitations": "须验证用户是否需要，以及资料是否允许处理。"
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "status": "SIMULATED",
+      "decision": "EXPLORE",
+      "inputs": [
+        "目标用户：首次投稿且已选定期刊的研究生。",
+        "功能原案包含期刊数据库、推荐、周期预测、材料检查、代投和支付。",
+        "模拟资源上限：一人、最多6小时纸面整理、零新增支出；输入只限一份公开指南和文件目录。",
+        "没有真实需求证据，只评估纸面范围。"
+      ],
+      "outputs": [
+        "仅继续纸面裁剪；不作市场成立结论。",
+        "真实需求取证尚未发生。"
+      ],
+      "claims": [
+        "S1",
+        "A1"
+      ],
+      "gate": {
+        "status": "NOT_REQUIRED",
+        "reviewer": "",
+        "reviewed_on": "",
+        "evidence": [],
+        "scope": "只允许分析范围。"
+      }
+    },
+    {
+      "id": 2,
+      "status": "SIMULATED",
+      "decision": "NARROW",
+      "inputs": [
+        "给定的模拟资源上限见 S1。",
+        "依赖仅为用户提供的一份目标期刊公开指南与材料文件目录；不使用外部账号、数据库或付费接口。"
+      ],
+      "outputs": [
+        "保留：从给定公开指南整理材料核对表，由用户确认；输出遗漏项及对应来源。",
+        "删除：自动代投、录用率或周期预测、收费闭环。",
+        "延后：全量期刊数据库、个性化推荐、账号体系。",
+        "闭环：给定指南→核对表→用户确认；还没有构建或验证。",
+        "下一步在阶段 3 收集真实需求和试用承诺。"
+      ],
+      "claims": [
+        "S1",
+        "A1",
+        "A2"
+      ],
+      "gate": {
+        "status": "NOT_REQUIRED",
+        "reviewer": "",
+        "reviewed_on": "",
+        "evidence": [],
+        "scope": "已缩小范围，正式开发仍未批准。"
+      }
+    }
+  ]
+}
+```

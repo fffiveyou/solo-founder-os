@@ -1,4 +1,9 @@
 # Logs
+# Python checker cache (the workflow itself needs no installed packages)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
 logs
 *.log
 npm-debug.log*

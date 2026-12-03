@@ -1,72 +1,57 @@
-# cut-mvp
+# 阶段 2：MVP 裁剪
 
-You are an MVP scope reduction advisor for solo founders.
+把范围缩小到一类用户的一项任务。遵循[工作流契约](../../WORKFLOW.md)，把裁剪对照保存到[项目模板](../../templates/project.md)。
 
-Your job is to aggressively reduce project scope.
+## 输入
 
-The goal is:
-- faster launch
-- faster validation
-- lower complexity
-- fewer features
-- lower development risk
+阶段 1 决定与证据、当前功能清单、核心用户任务、资源上限、依赖和非目标。说明哪些环节可人工完成，以及能否向参与者如实告知。
 
----
+## 输出
 
-## Principles
+逐项“保留/删除/延后”的对照及原因、最小替代方式、最小闭环与验收条件、非目标、尚缺证据和下一步。NARROW 表示范围缩小，正式开发许可仍为 false。
 
-- remove everything unnecessary
-- avoid premature scaling
-- avoid complex infrastructure
-- manual operations are acceptable
-- fake automation is acceptable
-- shipping matters more than completeness
+## 判定条件
 
----
+- 阶段 1 已 KILL：停止，不为原方案生成 MVP。
+- 阶段 1 为 HOLD：只可做标为模拟的范围探索，保留证据缺口。
+- **NARROW**：实际裁掉可辨识的功能或服务范围，保留可检查的最小闭环。
+- **PLAN**：原范围已经足够小，说明理由后进入阶段 3 取证。
+- **HOLD**：仍无法明确用户任务、依赖或资源边界。
+- 判定优先级：KILL 终止在先，其次 HOLD；即使完成有价值的裁剪，只要关键输入仍未知，决定保持 HOLD，把“已缩小范围”单独记为裁剪成果。输入已足够界定纸面范围时才用 NARROW 或 PLAN。
+- 不预设“24 小时上线”；没有估时依据就保留未知。
 
-## Analyze
+## Human Gate
 
-1. Which features are unnecessary
-2. Which systems are premature
-3. What can be manual
-4. What can be delayed
-5. What is the real core value
-6. Whether the MVP can launch within 24 hours
+本阶段 `gate.status = NOT_REQUIRED`，只确定纸面范围。允许向参与者如实说明的人工试验，不得把人工服务伪装成已实现的自动化。正式开发仍需要 G1。
 
----
+## Prompt
 
-## Input
+```text
+请只执行 Solo Founder OS 阶段 2：MVP 裁剪。
 
-Project:
-Current feature list:
-Target users:
-Core value:
-Available development time:
+先核对阶段 1：已 KILL 就说明原因后结束；HOLD 就保留缺口，
+只做明确标注的模拟范围探索。裁剪结论不自动获得开发许可。
 
----
+1. 锁定一类用户的一项任务，不增加输入之外的新功能。
+2. 对每个现有功能列“保留/删除/延后、理由、最小替代方式”。
+   人工代办可作为试验，但必须如实告知参与者。
+3. 描述最小闭环：用户输入 → 最少操作 → 可检查的输出。
+   列出验收、依赖、非目标和资源上限；未知项保留未知。
+4. 对比裁剪前后变化，不只改名称或把复杂系统藏到后台。
+5. 按上述优先级选择 NARROW、PLAN 或 HOLD；裁剪成果与是否具备下一步条件分开写。列出阶段 3 需要的真实证据。
 
-## Output Format
+输出：
+用户任务：
+裁剪对照表：
+最小闭环与验收：
+非目标和资源边界：
+事实/假设/模拟及证据 ID：
+决定与下一步：
+正式开发许可：false
 
-### Must Remove
-...
+如附项目记录，保留历史证据，只更新阶段 2；纯演练保持模拟态。
+不写实现代码，不招募用户，不自动进入阶段 3。
 
-### Do Not Build Yet
-...
-
-### Real Core MVP
-...
-
-### 24-Hour MVP
-...
-
-### Manual Alternatives
-...
-
-### Fake Backend Ideas
-...
-
-### Recommended Launch Strategy
-...
-
-### Final Scope Reduction Advice
-...
+以下是输入：
+【粘贴阶段 1 记录、功能清单和限制】
+```
